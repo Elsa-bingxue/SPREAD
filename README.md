@@ -8,7 +8,7 @@ agrees with its predicted reference distribution.
 
 [![Package checks](https://github.com/Elsa-bingxue/SPREAD/actions/workflows/test.yml/badge.svg)](https://github.com/Elsa-bingxue/SPREAD/actions/workflows/test.yml)
 
-![SPREAD workflow](docs/figures/Figure1.png)
+![SPREAD estimates joint programme activity from a WT reference. The two PD studies test RNA transfer and RNA-to-MSI prediction separately.](docs/figures/Figure1.png)
 
 [Figure 1 (PDF)](docs/figures/Figure1.pdf) · [Model](docs/model.md) · [Input format](docs/input_format.md) · [Output fields](docs/output_schema.md) · [Study data](#data-sources)
 
@@ -17,7 +17,7 @@ agrees with its predicted reference distribution.
 Python 3.10–3.12. The examples run on CPU.
 
 ```bash
-python -m pip install "https://github.com/Elsa-bingxue/SPREAD/archive/refs/tags/v0.2.2.zip"
+python -m pip install "https://github.com/Elsa-bingxue/SPREAD/archive/refs/tags/v0.2.3.zip"
 spread-omics demo --fraction 0.25
 ```
 
@@ -74,12 +74,12 @@ Both notebooks include outputs from simulated sections. To run them locally, ins
 | --- | --- | --- | --- |
 | [GSE233208](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233208) | 5xFAD and WT mouse brain | WT training, calibration, prediction and plaque analysis | 1–3, 5 |
 | [GSE233208](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233208) | Human AD and control cortex | Age-matched comparison using conditional means | 5e |
-| [GSE152506](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152506) | AppNL-G-F study, WT sections | External transfer and myelination example | 1c, 3 |
-| [GSE282203](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE282203) | APP23 study, WT sections | External transfer to naturally sparse sites | S3 |
-| [GSE233983](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233983) | Young and aged mouse brain | Transfer across ages | S3 |
-| [GSE298680](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298680) | 6-OHDA mouse striatum | Transfer of the frozen RNA model | S3 |
+| [GSE152506](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152506) | AppNL-G-F study, WT sections | External transfer and myelination example | 1a,c, 3 |
+| [GSE282203](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE282203) | APP23 study, WT sections | External transfer to naturally sparse sites | 1a, S3 |
+| [GSE233983](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233983) | Young and aged mouse brain | Transfer across ages | 1a, S3 |
+| [GSE298680](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298680) | PD study, 24 striatal sections | Predict programme activity with the fixed WT model | 1a, S3 |
 | [GSE220442](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) | Human middle temporal gyrus | Reference removal and restoration across donors | 4 |
-| [Mendeley Data v1](https://data.mendeley.com/datasets/w7nw4km7xd/1) | Mouse PD, paired spatial RNA and MSI | Separate model for two ion intensities | 6 |
+| [Mendeley Data v1](https://data.mendeley.com/datasets/w7nw4km7xd/1) | PD study, paired RNA and MSI in three mice | Fit on two mice and predict two ion intensities in the third | 1a, 6 |
 
 [Study design](docs/data.md) describes the samples used in each analysis.
 The [five-fold WT evaluation](reproduction/README.md) starts from processed arrays.

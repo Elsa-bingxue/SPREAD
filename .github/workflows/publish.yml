@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Upload the verified 0.2.2 files to PyPI"
+        description: "Upload the verified 0.2.3 files to PyPI"
         type: boolean
         required: true
         default: false
@@ -29,13 +29,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release download v0.2.2 --repo Elsa-bingxue/SPREAD --dir dist \
-            --pattern 'spread_omics-0.2.2-py3-none-any.whl' \
-            --pattern 'spread_omics-0.2.2.tar.gz'
+          gh release download v0.2.3 --repo Elsa-bingxue/SPREAD --dir dist \
+            --pattern 'spread_omics-0.2.3-py3-none-any.whl' \
+            --pattern 'spread_omics-0.2.3.tar.gz'
           cd dist
           sha256sum --check --strict <<'SUMS'
-          ed6c7cc9e9f19f1295e62b7ce606f6752e8ea229d477f54fc454d288107f716e  spread_omics-0.2.2-py3-none-any.whl
-          348cb380f2e3d5ad843a14a3b868d3dfffe2d341591120b6d9367e09fe9b1b7a  spread_omics-0.2.2.tar.gz
+          2a74b02d3d16343c9dfa24367a791b17d53d59fc948060e31e13589ea38e3125  spread_omics-0.2.3-py3-none-any.whl
+          ba465080a575d5c5faa8b347b97640f3387fa9573312e55528598ba2b1909fab  spread_omics-0.2.3.tar.gz
           SUMS
       - name: Publish spread-omics
         if: inputs.publish

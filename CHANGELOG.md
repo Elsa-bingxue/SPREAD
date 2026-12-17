@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.3
+
+- Distinguish the two PD studies in Figure 1 and the data guide. The RNA transfer study used 24 sections. A separate model predicted ion intensities in three mice with paired RNA and MSI.
+- Revise the panel headings. Model fitting, calibration and scoring are unchanged.
+
 ## 0.2.2
 
 - Document site-level prediction, count sensitivity and the samples used in each analysis.
