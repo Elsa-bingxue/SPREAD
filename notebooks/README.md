@@ -1,17 +1,15 @@
-# SPREAD notebooks
+# Spatial RNA tutorials
 
-The two notebooks run on simulated spatial RNA sections. Cells include example outputs so the analyses can be read on GitHub. Results in these notebooks illustrate the interfaces and have no biological interpretation.
-
-| Notebook | What it demonstrates | Paper context |
+| Notebook | Data | Analysis |
 | --- | --- | --- |
-| [01 · Joint prediction](01_spatial_prediction.ipynb) | Sample joint profiles, inspect a two-programme projection, calculate simultaneous coverage and shuffle programme pairings | Figs. 1–2 |
-| [02 · Count sensitivity](02_count_sensitivity.ipynb) | Compare five reductions of RNA input while holding sites and targets fixed | Fig. 3 |
+| [Joint prediction](01_spatial_prediction.ipynb) | One simulated test section | Joint samples, simultaneous coverage and a programme shuffling control |
+| [Count sensitivity](02_count_sensitivity.ipynb) | Fixed sites at five input fractions | Energy score, coverage and interval width |
 
-Run from the repository root in a Python 3.11 environment.
+Both notebooks include output. To rerun them, execute these commands from the repository root.
 
 ```bash
 python -m pip install ".[notebooks]"
 jupyter lab notebooks
 ```
 
-For new samples, see [the count example](../examples/from_counts.py) and [input guide](../docs/input_format.md). The [data index](../docs/data.md) links to the original studies. The [WT evaluation script](../reproduction/README.md) accepts processed folds.
+[Input format](../docs/input_format.md) · [Study data](../docs/data.md) · [WT evaluation](../reproduction/README.md)

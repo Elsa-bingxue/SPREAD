@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.2
+
+- Document site-level prediction, count sensitivity and the samples used in each analysis.
+
 ## 0.2.1
 
 - Streamline the project pages and software citation. Model fitting, scoring and calibration are unchanged.

@@ -11,17 +11,34 @@
 | [GSE220442](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) | Human middle temporal gyrus | Reference removal and restoration across donors | 4 |
 | [Mendeley Data v1](https://data.mendeley.com/datasets/w7nw4km7xd/1) | Mouse PD, paired spatial RNA and MSI | Separate model for two ion intensities | 6 |
 
-The links open the original study records. The mouse and human comparisons use different samples from the same GEO series. The two PD analyses use distinct datasets. Please cite the original studies when reusing their data.
+## Reference and test samples
 
-The software includes programme gene definitions and generates synthetic examples locally. Study expression matrices, trained weights, individual predictions and processed folds are excluded. The archive records provide source data. The exact study splits, transformations and calibration inputs are additional analysis choices.
+The 5xFAD study contributed 38 wild-type mice for reference fitting, calibration
+and held-out testing, and 42 5xFAD mice for the disease analysis. The human
+comparison in Fig. 5e used four age-matched donor pairs from the same GEO series
+and the conditional mean alone.
 
-## Which record should I open?
+The external mouse studies used the reference and calibration fixed in the first
+training fold. The AppNL-G-F analysis included ten sections from six WT mice.
+The 6-OHDA transfer analysis used spatial RNA from GSE298680.
 
-- **WT prediction and disease comparison.** Start with [GSE233208](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233208). The reference was trained on WT mice in the 5xFAD study. The WT tests covered 38 mice. The disease analysis covered 42 mice. The human comparison in Fig. 5e used four matched donor pairs and the conditional mean only.
-- **Transfer to another study.** The source fit and calibration were held fixed. The AppNL-G-F evaluation used six WT mice across ten sections. APP23, ageing and 6-OHDA analyses provide additional tests. A section is not necessarily an independent animal.
-- **Human reference experiments.** The six donors in [GSE220442](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) were used in a separate leave-one-donor-out experiment. This analysis asks what happens when the reference lacks measurements from a tissue compartment.
-- **Paired RNA and mass spectrometry imaging.** [Vicari et al., Mendeley Data v1](https://doi.org/10.17632/w7nw4km7xd.1) provide the paired data described in [the original study](https://www.nature.com/articles/s41587-023-01937-y). The three-mouse analysis used mPD1, mPD3 and mPD4, held out one mouse at a time. The targets were the intensities of two ions associated with dopamine and 3-MT.
+## Reference omission
 
-## Preparing a new dataset
+The human middle temporal gyrus analysis used six donors from GSE220442.
+Each fit held out one donor. Removing all training labels in a specified tissue
+compartment was compared with removing the same number of labels at random.
 
-Use the [input guide](input_format.md) to prepare per-section neighbourhoods and separate reference, calibration and query groups. The [WT evaluation guide](../reproduction/README.md) describes the arrays used to check the five original study folds. No command downloads a study automatically.
+## Paired RNA and mass spectrometry imaging
+
+[Vicari et al.](https://www.nature.com/articles/s41587-023-01937-y) deposited the paired
+sections in [Mendeley Data](https://doi.org/10.17632/w7nw4km7xd.1). Each fit held out one
+of three mice (mPD1, mPD3 or mPD4) and predicted two ion intensities associated
+with dopamine and 3-MT. These samples are distinct from the 6-OHDA transfer cohort.
+
+## Data access
+
+The original repositories specify the terms of reuse. Cite the source studies
+for any data used. The package provides gene definitions and simulated examples.
+The [input guide](input_format.md) covers new sections. The
+[WT evaluation](../reproduction/README.md) describes the additional processed arrays
+needed to repeat the five-fold analysis.

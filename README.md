@@ -1,33 +1,30 @@
 # SPREAD
 
-**S**patial **P**rogramme **R**eference for **E**stimating **A**ctivity **D**istributions
-
-SPREAD predicts which molecular programmes are likely to be active together at a tissue site.
-It uses spatial RNA from the site and its neighbours to estimate a joint distribution
-from reference tissue. Where target measurements are available, the model quantifies
-how far the observed profile departs from that reference.
+SPREAD estimates the joint distribution of molecular programme activities at a tissue site
+from its spatial RNA profile and the profiles of neighbouring sites.
+In the 5xFAD mouse study, the reference consists of wild-type brain sections.
+The Energy score measures how closely a site's observed programme profile
+agrees with its predicted reference distribution.
 
 [![Package checks](https://github.com/Elsa-bingxue/SPREAD/actions/workflows/test.yml/badge.svg)](https://github.com/Elsa-bingxue/SPREAD/actions/workflows/test.yml)
 
 ![SPREAD workflow](docs/figures/Figure1.png)
 
-[Figure 1 (PDF)](docs/figures/Figure1.pdf) · [Inputs](docs/input_format.md) · [Output fields](docs/output_schema.md) · [Notebooks](notebooks/README.md) · [Study data](#data-sources)
+[Figure 1 (PDF)](docs/figures/Figure1.pdf) · [Model](docs/model.md) · [Input format](docs/input_format.md) · [Output fields](docs/output_schema.md) · [Study data](#data-sources)
 
-## Install
+## Installation
 
-Use Python 3.11 in a separate environment. Install from the tagged source
-and import the package as `spread_spatial`.
+Python 3.10–3.12. The examples run on CPU.
 
 ```bash
-python -m pip install "https://github.com/Elsa-bingxue/SPREAD/archive/refs/tags/v0.2.1.zip"
+python -m pip install "https://github.com/Elsa-bingxue/SPREAD/archive/refs/tags/v0.2.2.zip"
 spread-omics demo --fraction 0.25
 ```
 
-The demo runs on CPU without downloading study files. For a local checkout,
-run `python -m pip install .` from the repository root. See the
-[installation guide](docs/installation.md) for development and notebook environments.
+From a local checkout, run `python -m pip install .` in the repository root.
+See [installation and tests](docs/installation.md) for environment details.
 
-## Quick start
+## Joint prediction
 
 ```python
 from spread_spatial import energy_score, run_spread
@@ -41,39 +38,35 @@ print(result["samples"].shape)  # (16, 64, 14)
 print(energy_score(result["samples"], observed).mean())
 ```
 
-Each of the 16 synthetic sites has 64 draws of a 14-programme profile. Each draw
-uses one reference residual vector, so all 14 values retain their original pairing.
-The measured targets are set aside until scoring. They are optional for prediction.
+The example retains 25% of input counts at 16 simulated sites. The last two
+dimensions index 64 joint draws and 14 programmes. Only the Energy score
+uses the measured query profiles.
 
-## Run on your own sections
+The neural network estimates each programme mean. SPREAD samples whole residual
+vectors from reference sites with similar RNA profiles, then adjusts the residual
+scale for RNA depth. An independent set of reference animals supplies the
+calibration for simultaneous prediction intervals.
 
-Start with a sites-by-genes count matrix, coordinates and section identifiers. Keep
-training, calibration and test animals disjoint. Use [the count example](examples/from_counts.py)
-to construct within-section neighbourhoods and prepare the input and target panels.
-For prepared arrays, see the [input guide](docs/input_format.md).
+## Spatial RNA sections
+
+The [count matrix example](examples/from_counts.py) builds neighbourhoods within each
+section. It keeps animals in separate training, calibration and test sets and
+estimates all transformations on the training set. For [prepared arrays](docs/input_format.md),
+run the command below.
 
 ```bash
 spread-omics predict prepared.npz predictions.npz
 ```
 
-In the mouse brain analysis, wild-type (WT) animals provide the reference. A neural
-network predicts the mean for each programme. SPREAD then samples complete residual
-vectors from similar reference sites, rescales them for RNA depth and calibrates
-simultaneous prediction intervals on separate WT animals.
+## Notebooks
 
-The [model guide](docs/model.md) covers local reference weights, depth adjustment and
-programme shuffling. A large deviation is evidence of disagreement with the reference.
-Interpreting it as a disease response requires independent biological evidence.
-
-## Tutorials
-
-| Question | Notebook | Script |
+| Analysis | Notebook | Python script |
 | --- | --- | --- |
-| What profiles are plausible at one site? | [Joint prediction](notebooks/01_spatial_prediction.ipynb) | [Quick start](examples/quickstart.py) |
-| What changes when the input counts fall? | [Count sensitivity](notebooks/02_count_sensitivity.ipynb) | [Five input fractions](examples/compare_depths.py) |
+| Site-level prediction and programme dependence | [Joint profiles](notebooks/01_spatial_prediction.ipynb) | [quickstart.py](examples/quickstart.py) |
+| Coverage and interval width at five input depths | [Count sensitivity](notebooks/02_count_sensitivity.ipynb) | [compare_depths.py](examples/compare_depths.py) |
 
-Both notebooks include outputs from simulated sections. To run them from a checkout, use
-`python -m pip install ".[notebooks]"` and `jupyter lab notebooks`.
+Both notebooks include outputs from simulated sections. To run them locally, install
+`python -m pip install ".[notebooks]"` and open `jupyter lab notebooks`.
 
 ## Data sources
 
@@ -88,14 +81,8 @@ Both notebooks include outputs from simulated sections. To run them from a check
 | [GSE220442](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) | Human middle temporal gyrus | Reference removal and restoration across donors | 4 |
 | [Mendeley Data v1](https://data.mendeley.com/datasets/w7nw4km7xd/1) | Mouse PD, paired spatial RNA and MSI | Separate model for two ion intensities | 6 |
 
-The links open the original studies. The two PD analyses use different datasets.
-The human and mouse samples from GSE233208 are analysed separately. Please cite the
-original studies when using their data.
+[Study design](docs/data.md) describes the samples used in each analysis.
+The [five-fold WT evaluation](reproduction/README.md) starts from processed arrays.
+Study matrices, split files and fitted weights are separate from the software.
 
-The package includes the programme definitions and generates synthetic examples locally.
-Study matrices, trained weights and processed folds are not distributed here. Repeating
-a study analysis requires the corresponding sample selections, transformations and splits.
-
-[Study selection and access details](docs/data.md) · [WT evaluation from prepared folds](reproduction/README.md)
-
-[Software citation](CITATION.cff) · [Changes](CHANGELOG.md) · [Copyright](NOTICE) · [Report an issue](https://github.com/Elsa-bingxue/SPREAD/issues)
+[Software citation](CITATION.cff) · [Changes](CHANGELOG.md) · [Copyright](NOTICE) · [Issues](https://github.com/Elsa-bingxue/SPREAD/issues)

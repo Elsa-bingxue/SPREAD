@@ -1,33 +1,29 @@
 # SPREAD
 
-**S**patial **P**rogramme **R**eference for **E**stimating **A**ctivity **D**istributions
-
-SPREAD predicts which molecular programmes are likely to be active together at a tissue site.
-It uses spatial RNA from the site and its neighbours to estimate a joint distribution
-from reference tissue. Where target measurements are available, the model quantifies
-how far the observed profile departs from that reference.
+SPREAD estimates the joint distribution of molecular programme activities at a tissue site
+from its spatial RNA profile and the profiles of neighbouring sites.
+In the 5xFAD mouse study, the reference consists of wild-type brain sections.
+The Energy score measures how closely a site's observed programme profile
+agrees with its predicted reference distribution.
 
 [![PyPI](https://img.shields.io/pypi/v/spread-omics)](https://pypi.org/project/spread-omics/)
 
-![SPREAD workflow](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.1/docs/figures/Figure1.png)
+![SPREAD workflow](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.2/docs/figures/Figure1.png)
 
-[Figure 1 (PDF)](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.1/docs/figures/Figure1.pdf) · [GitHub](https://github.com/Elsa-bingxue/SPREAD) · [Tutorials](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.1/notebooks) · [Data sources](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/docs/data.md)
+[Figure 1 (PDF)](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.2/docs/figures/Figure1.pdf) · [GitHub](https://github.com/Elsa-bingxue/SPREAD) · [Model](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/docs/model.md) · [Notebooks](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.2/notebooks)
 
-## Install
+## Installation
 
-Use Python 3.11 in a separate environment. Install the distribution `spread-omics`
-and import it as `spread_spatial`.
+Python 3.10–3.12. The examples run on CPU.
 
 ```bash
-python -m pip install "spread-omics==0.2.1"
+python -m pip install "spread-omics==0.2.2"
 spread-omics demo --fraction 0.25
 ```
 
-The default example runs on CPU and generates synthetic data locally.
-For interactive analysis, use `python -m pip install "spread-omics[notebooks]==0.2.1"`
-and open the [example notebooks](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.1/notebooks).
+The distribution name is `spread-omics`. Import the package as `spread_spatial`.
 
-## Quick start
+## Joint prediction
 
 ```python
 from spread_spatial import energy_score, run_spread
@@ -41,25 +37,27 @@ print(result["samples"].shape)  # (16, 64, 14)
 print(energy_score(result["samples"], observed).mean())
 ```
 
-Each of the 16 synthetic sites has 64 draws of a 14-programme profile. Each draw
-uses one reference residual vector, so all 14 values retain their original pairing.
-The measured targets are set aside until scoring. They are optional for prediction.
+The example retains 25% of input counts at 16 simulated sites. The last two
+dimensions index 64 joint draws and 14 programmes. Only the Energy score
+uses the measured query profiles.
 
-## Inputs and outputs
+The neural network estimates each programme mean. SPREAD samples whole residual
+vectors from reference sites with similar RNA profiles, then adjusts the residual
+scale for RNA depth. An independent set of reference animals supplies the
+calibration for simultaneous prediction intervals.
 
-In the mouse brain analysis, wild-type (WT) animals provide the reference. A neural
-network predicts the mean for each programme. SPREAD then samples complete residual
-vectors from similar reference sites, rescales them for RNA depth and calibrates
-simultaneous prediction intervals on separate WT animals.
+## Spatial RNA sections
 
-Start with [raw counts and coordinates](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/examples/from_counts.py)
-or use [prepared arrays](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/docs/input_format.md).
-The command line and Python interfaces return the same
-[output fields](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/docs/output_schema.md).
+The [count matrix example](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/examples/from_counts.py) starts from gene counts, spatial
+coordinates and section identifiers. The file interface accepts
+[prepared arrays](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/docs/input_format.md) and returns
+[joint samples and interval bounds](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/docs/output_schema.md).
 
 ```bash
 spread-omics predict prepared.npz predictions.npz
 ```
+
+[Joint prediction notebook](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/notebooks/01_spatial_prediction.ipynb) · [Count sensitivity notebook](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/notebooks/02_count_sensitivity.ipynb)
 
 ## Data sources
 
@@ -74,12 +72,7 @@ spread-omics predict prepared.npz predictions.npz
 | [GSE220442](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) | Human middle temporal gyrus | Reference removal and restoration across donors | 4 |
 | [Mendeley Data v1](https://data.mendeley.com/datasets/w7nw4km7xd/1) | Mouse PD, paired spatial RNA and MSI | Separate model for two ion intensities | 6 |
 
-The links open the original studies. The two PD analyses use different datasets.
-The human and mouse samples from GSE233208 are analysed separately. Please cite the
-original studies when using their data.
+Study matrices, split files and fitted weights are separate from the software.
+The [study guide](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/docs/data.md) lists the samples used in each analysis.
 
-The package includes the programme definitions and generates synthetic examples locally.
-Study matrices, trained weights and processed folds are not distributed here. Repeating
-a study analysis requires the corresponding sample selections, transformations and splits.
-
-[Software citation](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/CITATION.cff) · [Release notes](https://github.com/Elsa-bingxue/SPREAD/releases/tag/v0.2.1) · [Report an issue](https://github.com/Elsa-bingxue/SPREAD/issues)
+[Software citation](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.2/CITATION.cff) · [Release notes](https://github.com/Elsa-bingxue/SPREAD/releases/tag/v0.2.2) · [Issues](https://github.com/Elsa-bingxue/SPREAD/issues)
