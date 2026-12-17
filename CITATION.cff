@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the software version used in your analysis and the original datasets."
+type: software
+title: "SPREAD – Spatial Programme Reference for Estimating Activity Distributions"
+version: "0.2.0"
+repository-code: "https://github.com/Elsa-bingxue/SPREAD"
+authors:
+  - family-names: Du
+    given-names: Bingxue
+    affiliation: >-
+      School of Life Science and Technology, Northwestern Polytechnical University, Xi'an, China
+      and School of Biomedical Sciences, Li Ka Shing Faculty of Medicine, University of Hong Kong, Hong Kong, China
+keywords:
+  - spatial transcriptomics
+  - distributional prediction
+  - molecular programmes

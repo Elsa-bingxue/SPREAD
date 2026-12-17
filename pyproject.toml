@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spread-omics"
+version = "0.2.0"
+description = "Reference-based prediction of joint molecular programme activity distributions from spatial RNA"
+readme = "PYPI.md"
+requires-python = ">=3.10,<3.13"
+authors = [{ name = "Bingxue Du" }]
+keywords = ["spatial transcriptomics", "spatial omics", "molecular programmes", "distributional regression", "uncertainty"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = ["numpy>=1.24,<2", "scipy>=1.10", "torch>=2.1"]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "hatchling>=1.26", "twine>=5", "pytest>=8"]
+notebooks = ["jupyterlab>=4", "matplotlib>=3.7"]
+
+[project.urls]
+Homepage = "https://github.com/Elsa-bingxue/SPREAD"
+Repository = "https://github.com/Elsa-bingxue/SPREAD"
+Documentation = "https://github.com/Elsa-bingxue/SPREAD/blob/main/docs/input_format.md"
+Issues = "https://github.com/Elsa-bingxue/SPREAD/issues"
+Changelog = "https://github.com/Elsa-bingxue/SPREAD/blob/main/CHANGELOG.md"
+
+[project.scripts]
+spread-omics = "spread_spatial.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spread_spatial"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/spread_spatial", "examples", "notebooks", "tests", "reproduction", "docs",
+  "README.md", "PYPI.md", "CHANGELOG.md", "CITATION.cff", "NOTICE", "environment.yml", "pyproject.toml",
+]
+exclude = ["**/__pycache__", "**/.ipynb_checkpoints", "**/.DS_Store"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

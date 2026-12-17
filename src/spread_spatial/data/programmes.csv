@@ -1,0 +1,105 @@
+programme,human symbol,mouse symbol,partition,role
+myeloid_activation,AIF1,Aif1,A,Exposure only
+myeloid_activation,TYROBP,Tyrobp,C,Target
+myeloid_activation,TREM2,Trem2,A,Exposure only
+myeloid_activation,CST7,Cst7,A,Exposure only
+myeloid_activation,LPL,Lpl,C,Target
+myeloid_activation,APOE,Apoe,C,Target
+myeloid_activation,GPNMB,Gpnmb,A,Exposure only
+myeloid_activation,LGALS3,Lgals3,C,Target
+myeloid_activation,CD68,Cd68,B,Excluded
+myeloid_activation,CTSD,Ctsd,B,Excluded
+reactive_astrocyte,GFAP,Gfap,B,Excluded
+reactive_astrocyte,VIM,Vim,A,Exposure only
+reactive_astrocyte,C3,C3,A,Exposure only
+reactive_astrocyte,CLU,Clu,C,Target
+reactive_astrocyte,LCN2,Lcn2,C,Target
+reactive_astrocyte,S100A6,S100a6,C,Target
+reactive_astrocyte,AQP4,Aqp4,B,Excluded
+cellular_stress,ATF3,Atf3,B,Excluded
+cellular_stress,JUN,Jun,C,Target
+cellular_stress,FOS,Fos,B,Excluded
+cellular_stress,DDIT3,Ddit3,A,Input
+cellular_stress,SQSTM1,Sqstm1,B,Excluded
+cellular_stress,BAG3,Bag3,B,Excluded
+proteostasis_autophagy,SQSTM1,Sqstm1,B,Excluded
+proteostasis_autophagy,OPTN,Optn,C,Target
+proteostasis_autophagy,UBQLN2,Ubqln2,B,Excluded
+proteostasis_autophagy,BAG3,Bag3,B,Excluded
+proteostasis_autophagy,ATG9A,Atg9a,A,Input
+proteostasis_autophagy,LAMP2,Lamp2,A,Input
+proteostasis_autophagy,CTSB,Ctsb,B,Excluded
+proteostasis_autophagy,CTSD,Ctsd,B,Excluded
+oligodendrocyte_state,MBP,Mbp,A,Input
+oligodendrocyte_state,PLP1,Plp1,B,Excluded
+oligodendrocyte_state,MOG,Mog,B,Excluded
+oligodendrocyte_state,CNP,Cnp,C,Target
+oligodendrocyte_state,OLIG1,Olig1,C,Target
+oligodendrocyte_state,OLIG2,Olig2,B,Excluded
+oligodendrocyte_state,SOX10,Sox10,C,Target
+oligodendrocyte_state,OPALIN,Opalin,B,Excluded
+synaptic_state,SYN1,Syn1,B,Excluded
+synaptic_state,SYP,Syp,C,Target
+synaptic_state,SNAP25,Snap25,B,Excluded
+synaptic_state,STX1A,Stx1a,B,Excluded
+synaptic_state,STX1B,Stx1b,C,Target
+synaptic_state,DLG4,Dlg4,B,Excluded
+synaptic_state,SYT1,Syt1,A,Input
+synaptic_state,GRIA1,Gria1,B,Excluded
+axonal_injury,NEFL,Nefl,B,Excluded
+axonal_injury,NEFH,Nefh,C,Target
+axonal_injury,STMN2,Stmn2,B,Excluded
+axonal_injury,GAP43,Gap43,B,Excluded
+axonal_injury,SPP1,Spp1,B,Excluded
+axonal_injury,APP,App,B,Excluded
+axonal_injury,MAPT,Mapt,A,Input
+myelination,MBP,Mbp,A,Input
+myelination,PLP1,Plp1,B,Excluded
+myelination,MOG,Mog,B,Excluded
+myelination,MAG,Mag,C,Target
+myelination,MOBP,Mobp,B,Excluded
+myelination,CLDN11,Cldn11,B,Excluded
+myelination,CNP,Cnp,C,Target
+myelination,GJC2,Gjc2,B,Excluded
+vascular_endothelial,PECAM1,Pecam1,C,Target
+vascular_endothelial,VWF,Vwf,A,Input
+vascular_endothelial,EMCN,Emcn,B,Excluded
+vascular_endothelial,KDR,Kdr,C,Target
+vascular_endothelial,CLDN5,Cldn5,B,Excluded
+vascular_endothelial,PLVAP,Plvap,A,Input
+vascular_endothelial,ENG,Eng,C,Target
+pericyte_bbb,RGS5,Rgs5,B,Excluded
+pericyte_bbb,PDGFRB,Pdgfrb,C,Target
+pericyte_bbb,CSPG4,Cspg4,B,Excluded
+pericyte_bbb,MCAM,Mcam,A,Input
+pericyte_bbb,ABCC9,Abcc9,C,Target
+pericyte_bbb,KCNJ8,Kcnj8,C,Target
+pericyte_bbb,COL4A1,Col4a1,A,Input
+pericyte_bbb,LAMC1,Lamc1,A,Input
+complement,C1QA,C1qa,A,Exposure only
+complement,C1QB,C1qb,C,Target
+complement,C1QC,C1qc,B,Excluded
+complement,C3,C3,A,Exposure only
+complement,CFB,Cfb,C,Target
+lipid_cholesterol,ABCA1,Abca1,A,Input
+lipid_cholesterol,ABCG1,Abcg1,B,Excluded
+lipid_cholesterol,APOE,Apoe,C,Target
+lipid_cholesterol,LPL,Lpl,C,Target
+lipid_cholesterol,SREBF1,Srebf1,A,Input
+lipid_cholesterol,SREBF2,Srebf2,C,Target
+lipid_cholesterol,SOAT1,Soat1,A,Input
+lipid_cholesterol,NPC1,Npc1,A,Input
+mitochondrial_oxphos,NDUFS1,Ndufs1,A,Input
+mitochondrial_oxphos,NDUFV1,Ndufv1,A,Input
+mitochondrial_oxphos,SDHA,Sdha,B,Excluded
+mitochondrial_oxphos,UQCRC1,Uqcrc1,A,Input
+mitochondrial_oxphos,COX5A,Cox5a,C,Target
+mitochondrial_oxphos,TFAM,Tfam,A,Input
+mitochondrial_oxphos,PPARGC1A,Ppargc1a,A,Input
+oxidative_stress,NFE2L2,Nfe2l2,A,Input
+oxidative_stress,HMOX1,Hmox1,B,Excluded
+oxidative_stress,NQO1,Nqo1,C,Target
+oxidative_stress,SOD1,Sod1,C,Target
+oxidative_stress,SOD2,Sod2,A,Input
+oxidative_stress,GCLC,Gclc,C,Target
+oxidative_stress,TXNRD1,Txnrd1,B,Excluded
