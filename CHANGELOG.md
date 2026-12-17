@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.1
+
+- Streamline the project pages and software citation. Model fitting, scoring and calibration are unchanged.
+
 ## 0.2.0
 
 - Estimate conditional programme means with a neural network and sample complete reference residuals using a local Gaussian kernel.

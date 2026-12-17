@@ -9,9 +9,9 @@ how far the observed profile departs from that reference.
 
 [![PyPI](https://img.shields.io/pypi/v/spread-omics)](https://pypi.org/project/spread-omics/)
 
-![SPREAD workflow](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.0/docs/figures/Figure1.png)
+![SPREAD workflow](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.1/docs/figures/Figure1.png)
 
-[Figure 1 (PDF)](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.0/docs/figures/Figure1.pdf) · [GitHub](https://github.com/Elsa-bingxue/SPREAD) · [Tutorials](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.0/notebooks) · [Data sources](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.0/docs/data.md)
+[Figure 1 (PDF)](https://raw.githubusercontent.com/Elsa-bingxue/SPREAD/v0.2.1/docs/figures/Figure1.pdf) · [GitHub](https://github.com/Elsa-bingxue/SPREAD) · [Tutorials](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.1/notebooks) · [Data sources](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/docs/data.md)
 
 ## Install
 
@@ -19,13 +19,13 @@ Use Python 3.11 in a separate environment. Install the distribution `spread-omic
 and import it as `spread_spatial`.
 
 ```bash
-python -m pip install "spread-omics==0.2.0"
+python -m pip install "spread-omics==0.2.1"
 spread-omics demo --fraction 0.25
 ```
 
 The default example runs on CPU and generates synthetic data locally.
-For interactive analysis, use `python -m pip install "spread-omics[notebooks]==0.2.0"`
-and open the [example notebooks](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.0/notebooks).
+For interactive analysis, use `python -m pip install "spread-omics[notebooks]==0.2.1"`
+and open the [example notebooks](https://github.com/Elsa-bingxue/SPREAD/tree/v0.2.1/notebooks).
 
 ## Quick start
 
@@ -52,10 +52,10 @@ network predicts the mean for each programme. SPREAD then samples complete resid
 vectors from similar reference sites, rescales them for RNA depth and calibrates
 simultaneous prediction intervals on separate WT animals.
 
-Start with [raw counts and coordinates](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.0/examples/from_counts.py)
-or use [prepared arrays](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.0/docs/input_format.md).
+Start with [raw counts and coordinates](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/examples/from_counts.py)
+or use [prepared arrays](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/docs/input_format.md).
 The command line and Python interfaces return the same
-[output fields](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.0/docs/output_schema.md).
+[output fields](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/docs/output_schema.md).
 
 ```bash
 spread-omics predict prepared.npz predictions.npz
@@ -82,11 +82,4 @@ The package includes the programme definitions and generates synthetic examples 
 Study matrices, trained weights and processed folds are not distributed here. Repeating
 a study analysis requires the corresponding sample selections, transformations and splits.
 
-## Software author
-
-Bingxue Du
-
-1. School of Life Science and Technology, Northwestern Polytechnical University, Xi’an, China
-2. School of Biomedical Sciences, Li Ka Shing Faculty of Medicine, University of Hong Kong, Hong Kong, China
-
-[Software citation](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.0/CITATION.cff) · [Release notes](https://github.com/Elsa-bingxue/SPREAD/releases/tag/v0.2.0) · [Report an issue](https://github.com/Elsa-bingxue/SPREAD/issues)
+[Software citation](https://github.com/Elsa-bingxue/SPREAD/blob/v0.2.1/CITATION.cff) · [Release notes](https://github.com/Elsa-bingxue/SPREAD/releases/tag/v0.2.1) · [Report an issue](https://github.com/Elsa-bingxue/SPREAD/issues)

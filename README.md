@@ -19,7 +19,7 @@ Use Python 3.11 in a separate environment. Install from the tagged source
 and import the package as `spread_spatial`.
 
 ```bash
-python -m pip install "https://github.com/Elsa-bingxue/SPREAD/archive/refs/tags/v0.2.0.zip"
+python -m pip install "https://github.com/Elsa-bingxue/SPREAD/archive/refs/tags/v0.2.1.zip"
 spread-omics demo --fraction 0.25
 ```
 
@@ -97,12 +97,5 @@ Study matrices, trained weights and processed folds are not distributed here. Re
 a study analysis requires the corresponding sample selections, transformations and splits.
 
 [Study selection and access details](docs/data.md) · [WT evaluation from prepared folds](reproduction/README.md)
-
-## Software author
-
-Bingxue Du
-
-1. School of Life Science and Technology, Northwestern Polytechnical University, Xi’an, China
-2. School of Biomedical Sciences, Li Ka Shing Faculty of Medicine, University of Hong Kong, Hong Kong, China
 
 [Software citation](CITATION.cff) · [Changes](CHANGELOG.md) · [Copyright](NOTICE) · [Report an issue](https://github.com/Elsa-bingxue/SPREAD/issues)

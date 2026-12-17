@@ -22,8 +22,8 @@ On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1
 Choose the archive you downloaded. Run one of the following commands in its directory.
 
 ```bash
-python -m pip install spread_omics-0.2.0-py3-none-any.whl
-python -m pip install spread_omics-0.2.0.tar.gz
+python -m pip install spread_omics-0.2.1-py3-none-any.whl
+python -m pip install spread_omics-0.2.1.tar.gz
 ```
 
 A first installation can download dependencies. An offline installation requires a compatible PyTorch build, NumPy and SciPy already installed or available locally. The source archive also needs Hatchling.

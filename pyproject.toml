@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "spread-omics"
-version = "0.2.0"
+version = "0.2.1"
 description = "Reference-based prediction of joint molecular programme activity distributions from spatial RNA"
 readme = "PYPI.md"
 requires-python = ">=3.10,<3.13"
