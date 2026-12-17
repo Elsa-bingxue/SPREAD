@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.4
+
+- Add a PyPI quick start, an input and output guide, and links to the notebooks and original study records. Fitting, sampling and calibration are unchanged from 0.2.3.
+
 ## 0.2.3
 
 - Distinguish the two PD studies in Figure 1 and the data guide. The RNA transfer study used 24 sections. A separate model predicted ion intensities in three mice with paired RNA and MSI.
