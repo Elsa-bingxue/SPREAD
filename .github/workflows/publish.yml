@@ -1,0 +1,42 @@
+name: Publish to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload the verified 0.2.2 files to PyPI"
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: publish-spread-omics
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'Elsa-bingxue/SPREAD' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download the SPREAD release and check both digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v0.2.2 --repo Elsa-bingxue/SPREAD --dir dist \
+            --pattern 'spread_omics-0.2.2-py3-none-any.whl' \
+            --pattern 'spread_omics-0.2.2.tar.gz'
+          cd dist
+          sha256sum --check --strict <<'SUMS'
+          ed6c7cc9e9f19f1295e62b7ce606f6752e8ea229d477f54fc454d288107f716e  spread_omics-0.2.2-py3-none-any.whl
+          348cb380f2e3d5ad843a14a3b868d3dfffe2d341591120b6d9367e09fe9b1b7a  spread_omics-0.2.2.tar.gz
+          SUMS
+      - name: Publish spread-omics
+        if: inputs.publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
