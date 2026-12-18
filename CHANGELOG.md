@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.5
+
+- Update Figure 1 and the study data guide. Distinguish the WT reference, disease cohorts, human analyses and the two striatal studies.
+- Trace a joint prediction from the matched reference site to the 14 programme scores. Clarify which inputs are required for prediction and which measurements are needed to score deviations.
+- Document the external comparisons and the distinction between simultaneous coverage and the deviation threshold. Model code, fitted parameters and defaults are unchanged from 0.2.4.
+
 ## 0.2.4
 
 - Add a PyPI quick start, an input and output guide, and links to the notebooks and original study records. Fitting, sampling and calibration are unchanged from 0.2.3.

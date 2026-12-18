@@ -5,11 +5,11 @@ Use a separate Python 3.11 environment. This release targets Python 3.10–3.12 
 ## From PyPI
 
 ```bash
-python -m pip install "spread-omics==0.2.4"
+python -m pip install "spread-omics==0.2.5"
 spread-omics demo --fraction 0.25
 ```
 
-Use `python -m pip install "spread-omics[notebooks]==0.2.4"` for the notebook dependencies.
+Use `python -m pip install "spread-omics[notebooks]==0.2.5"` for the notebook dependencies.
 
 ## From source
 
@@ -31,8 +31,8 @@ On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1
 Choose the archive you downloaded. Run one of the following commands in its directory.
 
 ```bash
-python -m pip install spread_omics-0.2.4-py3-none-any.whl
-python -m pip install spread_omics-0.2.4.tar.gz
+python -m pip install spread_omics-0.2.5-py3-none-any.whl
+python -m pip install spread_omics-0.2.5.tar.gz
 ```
 
 A first installation can download dependencies. An offline installation requires a compatible PyTorch build, NumPy and SciPy already installed or available locally. The source archive also needs Hatchling.
